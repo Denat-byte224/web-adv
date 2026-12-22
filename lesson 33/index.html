@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lesson 33</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <form action="" onsubmit="return validation();method='post'">
+ 
+
+        <div>
+            <label for="name">Name:</label>
+            <input type="text" id="name" >
+            <span id="name_error">Please enter a valid name</span>
+        </div>
+        <br>
+        <div>
+            <label for="age">Age:</label>
+            <input type="text" id="age" >
+            <span id="age_error">Please enter a valid age</span>
+        </div>
+        <br>
+        <div>
+            <label for="city">City:</label>
+            <select name="city" id="city">
+                <option value="">Select a city</option>
+                <option value="new-york">New York</option>
+                <option value="los-angeles">Los Angeles</option>
+                <option value="chicago">Chicago</option>
+                <option value="atlanta">Atlanta</option>
+                <option value="prishtina">Prishtina</option>
+                <option value="prizren">Prizren</option>
+            </select>
+
+            <span id="city_error">Please select a city</span>
+        </div>
+        <br>
+
+        <button type="submit" name="submit">Submit</button>
+
+    </form>
+
+
+
+
+
+
+
+    
+
+
+
+
+
+    <script src="js.js"></script>
+</body>
+</html>
