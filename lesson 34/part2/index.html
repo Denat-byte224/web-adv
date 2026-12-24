@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f4f4f4;
+            padding: 50px 20px;
+        }
+
+        .game {
+            background: white;
+            max-width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        input {
+            padding: 12px;
+            width: 80%;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="game">
+        <h2>Number Guessing Game</h2>
+        <p>Enter a number between 1 and 10.</p>
+
+        <input type="number" id="userNumber" min="1" max="10" placeholder="Enter your number">
+
+        <br>
+
+        <button onclick="playGame()">Start Game</button>
+
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function playGame() {
+            let userNumber = Number(document.getElementById("userNumber").value);
+
+            if (!Number.isInteger(userNumber) || userNumber < 1 || userNumber > 10) {
+                document.getElementById("result").innerHTML =
+                    "Please enter a number between 1 and 10!";
+                return;
+            }
+
+            let randomNumber;
+            let counter = 0;
+
+            do {
+                randomNumber = Math.floor(Math.random() * 10) + 1;
+                counter++;
+            } while (randomNumber !== userNumber);
+
+            document.getElementById("result").innerHTML =
+                "Congratulations! Number found: " + randomNumber +
+                "<br>The loop executed " + counter + " times.";
+        }
+    </script>
+
+</body>
+</html>
